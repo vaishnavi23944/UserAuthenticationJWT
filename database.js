@@ -1,10 +1,21 @@
+
 const Database = require("better-sqlite3");
 const path = require("path");
+const fs = require("fs");
 
-// Create database
-const db = new Database(
-  path.join(__dirname, "data", "users.db")
-);
+// Database storage location
+const dataDir = process.env.DB_PATH
+  ? path.dirname(process.env.DB_PATH)
+  : path.join(__dirname, "data");
+
+// Create folder if it does not exist
+fs.mkdirSync(dataDir, { recursive: true });
+
+const dbPath = process.env.DB_PATH ||
+  path.join(dataDir, "users.db");
+
+// Connect to database
+const db = new Database(dbPath);
 
 // Create users table
 db.exec(`
